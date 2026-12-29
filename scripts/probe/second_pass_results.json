@@ -1,0 +1,205 @@
+{
+ "DoorDash": [
+  [
+   "greenhouse",
+   "doordashusa",
+   396
+  ]
+ ],
+ "Anduril": [
+  [
+   "greenhouse",
+   "andurilindustries",
+   2641
+  ]
+ ],
+ "HubSpot": [
+  [
+   "greenhouse",
+   "hubspotjobs",
+   31
+  ]
+ ],
+ "DigitalOcean": [
+  [
+   "greenhouse",
+   "digitalocean98",
+   122
+  ]
+ ],
+ "Atlassian": [
+  [
+   "custom",
+   "/endpoint/careers/listings",
+   0
+  ]
+ ],
+ "Netflix": [
+  [
+   "eightfold",
+   "explore.jobs.netflix.net",
+   157
+  ]
+ ],
+ "PayPal": [
+  [
+   "eightfold",
+   "paypal.eightfold.ai",
+   0
+  ]
+ ],
+ "Microsoft": [
+  [
+   "pcsx",
+   "apply.careers.microsoft.com",
+   0
+  ]
+ ],
+ "Uber": [
+  [
+   "custom",
+   "loadSearchJobsResults",
+   0
+  ]
+ ],
+ "Spotify": [
+  [
+   "custom",
+   "spotify api",
+   0
+  ]
+ ],
+ "AMD": [
+  [
+   "workday",
+   "amd.wd1.myworkdayjobs.com|amd|AMD http=422",
+   0
+  ]
+ ],
+ "Qualcomm": [
+  [
+   "workday",
+   "qualcomm.wd12.myworkdayjobs.com|qualcomm|External http=200",
+   0
+  ]
+ ],
+ "Zoom": [
+  [
+   "workday",
+   "zoom.wd5.myworkdayjobs.com|zoom|Zoom http=200",
+   6
+  ]
+ ],
+ "Intuit": [
+  [
+   "workday",
+   "intuit.wd1.myworkdayjobs.com|intuit|Intuit http=401",
+   0
+  ]
+ ],
+ "Snap": [
+  [
+   "workday",
+   "snapchat.wd1.myworkdayjobs.com|snapchat|snap http=200",
+   85
+  ]
+ ],
+ "Rivian": [
+  [
+   "workday",
+   "rivian.wd1.myworkdayjobs.com|rivian|EXTERNAL_CAREERS http=401",
+   0
+  ]
+ ],
+ "Walmart": [
+  [
+   "workday",
+   "walmart.wd5.myworkdayjobs.com|walmart|WalmartExternal http=422",
+   0
+  ]
+ ],
+ "Zendesk": [
+  [
+   "workday",
+   "zendesk.wd1.myworkdayjobs.com|zendesk|zendesk http=200",
+   112
+  ]
+ ],
+ "Expedia": [
+  [
+   "workday",
+   "expedia.wd5.myworkdayjobs.com|expedia|search http=422",
+   0
+  ]
+ ],
+ "Mastercard": [
+  [
+   "workday",
+   "mastercard.wd1.myworkdayjobs.com|mastercard|CorporateCareers http=200",
+   95
+  ]
+ ],
+ "Dell": [
+  [
+   "workday",
+   "dell.wd1.myworkdayjobs.com|dell|External http=422",
+   0
+  ]
+ ],
+ "HP": [
+  [
+   "workday",
+   "hp.wd5.myworkdayjobs.com|hp|ExternalCareerSite http=200",
+   348
+  ]
+ ],
+ "Autodesk": [
+  [
+   "workday",
+   "autodesk.wd1.myworkdayjobs.com|autodesk|Ext http=200",
+   1
+  ]
+ ],
+ "Visa": [
+  [
+   "workday",
+   "visa.wd1.myworkdayjobs.com|visa|Visa_Early_Careers http=422",
+   0
+  ]
+ ],
+ "Capgemini?": [
+  [
+   "workday",
+   "capgemini.wd3.myworkdayjobs.com|capgemini|capgemini http=422",
+   0
+  ]
+ ],
+ "Wipro": [
+  [
+   "workday",
+   "wipro.wd3.myworkdayjobs.com|wipro|wipro http=422",
+   0
+  ]
+ ],
+ "Cognizant": [
+  [
+   "workday",
+   "cognizant.wd1.myworkdayjobs.com|cognizant|CognizantCareers http=422",
+   0
+  ]
+ ],
+ "HCLTech": [
+  [
+   "workday",
+   "hcltech.wd3.myworkdayjobs.com|hcltech|HCLTech http=422",
+   0
+  ]
+ ],
+ "Walmart2": [
+  [
+   "workday",
+   "walmart.wd5.myworkdayjobs.com|walmart|WalmartExternal http=422",
+   0
+  ]
+ ]
+}
