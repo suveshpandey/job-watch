@@ -1,0 +1,22 @@
+{
+  "name": "jobwatch",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Aggregates software engineering jobs from many companies into one filterable list.",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@jobwatch/web",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "fetch:jobs": "pnpm --filter @jobwatch/fetchers run fetch"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.6.0"
+  }
+}

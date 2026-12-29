@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.turbo
+dist
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__
+apps/web/public/data
+next-env.d.ts
