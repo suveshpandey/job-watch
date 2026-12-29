@@ -1,0 +1,1 @@
+{ "extends": "@jobwatch/config/tsconfig.base.json", "include": ["src"] }
