@@ -1,0 +1,25 @@
+import type { Company } from "@jobwatch/core";
+
+export const indiaProduct: Company[] = [
+  { id: "flipkart", name: "Flipkart", careerUrl: "https://www.flipkartcareers.com/", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "swiggy", name: "Swiggy", careerUrl: "https://careers.swiggy.com/", category: "india-product", tags: ["india"], source: { type: "smartrecruiters", company: "swiggy" } },
+  { id: "zomato", name: "Zomato", careerUrl: "https://www.zomato.com/careers", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "phonepe", name: "PhonePe", careerUrl: "https://www.phonepe.com/careers/", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "paytm", name: "Paytm", careerUrl: "https://paytm.com/careers", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "razorpay", name: "Razorpay", careerUrl: "https://razorpay.com/jobs/", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "cred", name: "CRED", careerUrl: "https://careers.cred.club/", category: "india-product", tags: ["india"], source: { type: "lever", company: "cred" } },
+  { id: "meesho", name: "Meesho", careerUrl: "https://careers.meesho.com/", category: "india-product", tags: ["india"], source: { type: "lever", company: "meesho" } },
+  { id: "ola", name: "Ola", careerUrl: "https://www.olacabs.com/careers", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "zerodha", name: "Zerodha", careerUrl: "https://zerodha.com/careers/", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "groww", name: "Groww", careerUrl: "https://groww.in/careers", category: "india-product", tags: ["india"], source: { type: "greenhouse", board: "groww" } },
+  { id: "freshworks", name: "Freshworks", careerUrl: "https://www.freshworks.com/company/careers/", category: "india-product", tags: ["india"], source: { type: "smartrecruiters", company: "freshworks" } },
+  { id: "zoho", name: "Zoho", careerUrl: "https://www.zoho.com/careers/", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "inmobi", name: "InMobi", careerUrl: "https://www.inmobi.com/company/careers", category: "india-product", tags: ["india"], source: { type: "greenhouse", board: "inmobi" } },
+  { id: "dream11", name: "Dream11", careerUrl: "https://www.dreamsports.group/careers", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "myntra", name: "Myntra", careerUrl: "https://careers.myntra.com/", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "urban-company", name: "Urban Company", careerUrl: "https://www.urbancompany.com/careers", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "juspay", name: "Juspay", careerUrl: "https://juspay.in/careers", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "browserstack", name: "BrowserStack", careerUrl: "https://www.browserstack.com/careers", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+  { id: "atlan", name: "Atlan", careerUrl: "https://atlan.com/careers/", category: "india-product", tags: ["india"], source: { type: "ashby", board: "atlan" } },
+  { id: "walmart-global-tech-india", name: "Walmart Global Tech India", careerUrl: "https://careers.walmart.com/", category: "india-product", tags: ["india"], source: { type: "link-only", reason: "no public job API found yet" } },
+];
