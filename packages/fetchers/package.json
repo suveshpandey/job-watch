@@ -1,0 +1,29 @@
+{
+  "name": "@jobwatch/fetchers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "fetch": "tsx src/cli.ts",
+    "detect-ats": "tsx src/detect-ats.ts"
+  },
+  "dependencies": {
+    "@jobwatch/companies": "workspace:*",
+    "@jobwatch/core": "workspace:*",
+    "p-limit": "^6.1.0",
+    "sanitize-html": "^2.19.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@jobwatch/config": "workspace:*",
+    "@types/node": "^22.0.0",
+    "@types/sanitize-html": "^2.16.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
