@@ -1,0 +1,34 @@
+{
+  "name": "@jobwatch/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "echo \"lint not configured yet\"",
+    "test": "vitest run",
+    "predev": "node scripts/sync-data.mjs",
+    "prebuild": "node scripts/sync-data.mjs",
+    "sync-data": "node scripts/sync-data.mjs"
+  },
+  "dependencies": {
+    "@jobwatch/companies": "workspace:*",
+    "@jobwatch/core": "workspace:*",
+    "lucide-react": "^1.96.0",
+    "minisearch": "^7.3.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@jobwatch/config": "workspace:*",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.9"
+  }
+}

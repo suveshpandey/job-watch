@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Light: ink + deep navy. Dark: near-black + soft grey-white. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --subtle: #f0f2f5;
+  --line: #e2e5ea;
+  --fg: #0b1220;
+  --muted: #5f6b7c;
+  --primary: #0a1f44;
+  --primary-hover: #14305f;
+  --primary-fg: #ffffff;
+}
+.dark {
+  --bg: #09090b;
+  --surface: #101012;
+  --subtle: #19191c;
+  --line: #26262b;
+  --fg: #ededef;
+  --muted: #9b9ba4;
+  --primary: #e4e4e7;
+  --primary-hover: #ffffff;
+  --primary-fg: #09090b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { letter-spacing: -0.02em; }
+::selection { background: color-mix(in oklab, var(--primary) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-primary-fg hover:bg-primary-hover;
+}
+@utility btn-outline {
+  @apply btn border border-line bg-surface text-fg hover:bg-subtle;
+}
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-subtle hover:text-fg;
+}
+@utility field {
+  @apply rounded-lg border border-line bg-surface px-3 py-2 text-sm text-fg placeholder:text-muted;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-surface;
+}
+
+/* Rendered (pre-sanitized) job descriptions */
+.job-html { @apply text-[15px] leading-7 text-fg/85; }
+.job-html p { @apply my-3; }
+.job-html ul { @apply my-3 list-disc pl-6; }
+.job-html ol { @apply my-3 list-decimal pl-6; }
+.job-html li { @apply my-1; }
+.job-html h1, .job-html h2, .job-html h3, .job-html h4 { @apply mt-6 mb-2 font-semibold text-fg; }
+.job-html a { @apply underline underline-offset-4; }
+.job-html code, .job-html pre { @apply rounded bg-subtle px-1 text-sm; }
+.job-html blockquote { @apply my-3 border-l-2 border-line pl-4 text-muted; }
+
+/* Native selects: custom chevron so they match the rest of the UI */
+select.field {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b93a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+}
