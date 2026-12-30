@@ -47,6 +47,17 @@ export const RoleFamily = z.enum([
   "devops-sre", "security", "qa", "other",
 ]);
 
+/** AI-extracted facts about a job (see packages/fetchers/src/enrich). Optional: only some jobs are enriched. */
+export const JobAI = z.object({
+  skills: z.array(z.string()),
+  minYears: z.number().nullable(),
+  maxYears: z.number().nullable(),
+  seniority: z.enum(["intern", "entry", "mid", "senior", "staff-plus", "manager"]).nullable(),
+  /** For remote roles: does "remote" include India? null when the text doesn't say. */
+  remoteIncludesIndia: z.boolean().nullable(),
+  summary: z.string(),
+});
+
 export const Job = z.object({
   id: z.string(), // `${companyId}:${sourceJobId}`, must be STABLE across runs
   companyId: z.string(),
@@ -73,6 +84,7 @@ export const Job = z.object({
   remoteRestricted: z.boolean().optional(),
   /** Consecutive successful runs of this company in which the job was missing. */
   missedRuns: z.number().optional(),
+  ai: JobAI.optional(),
   salary: z.object({
     min: z.number().optional(), max: z.number().optional(),
     currency: z.string().optional(), period: z.string().optional(),
@@ -109,6 +121,7 @@ export type Company = z.infer<typeof Company>;
 export type CompanyCategory = z.infer<typeof CompanyCategory>;
 export type SourceConfig = z.infer<typeof SourceConfig>;
 export type Job = z.infer<typeof Job>;
+export type JobAI = z.infer<typeof JobAI>;
 export type JobDescription = z.infer<typeof JobDescription>;
 export type RoleFamily = z.infer<typeof RoleFamily>;
 export type CompanyHealth = z.infer<typeof CompanyHealth>;
