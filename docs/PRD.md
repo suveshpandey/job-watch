@@ -525,3 +525,24 @@ All milestones M0 to M6 are implemented. Notes where the build refines the plan 
 - **Web data flow:** `apps/web/scripts/sync-data.mjs` copies `data/` to `public/data` before dev/build. Pages read it through `StaticJsonDataSource`.
 - **Helpers:** `pnpm fetch:jobs [--only=a,b] [--mode=swe|all] [--dry]`, and `pnpm --filter @jobwatch/fetchers detect-ats "<company>"` to find a company's ATS.
 - **Known gaps / next steps:** Playwright adapters (M7), more custom adapters for big tech, per-company `searchUrlTemplate` links, and a Lighthouse pass on a deployed build.
+
+
+---
+
+## 16. AI enrichment (as built)
+
+**What:** during the daily fetch, a small model (Claude Haiku 5.5, override with `ENRICH_MODEL`) reads each **priority job's** description once and stores structured facts in `job.ai`:
+
+- `skills` (max 12, canonical names such as "Kubernetes", "PostgreSQL"), `minYears` / `maxYears`, `seniority`, `remoteIncludesIndia`, and a one-sentence `summary`.
+
+**Scope (cost control):** only open jobs that are in India or remote-and-not-region-limited (the app's default view), that have a stored description, and that have no `ai` yet. That is roughly 200-300 jobs on the first run and a handful per day afterwards. Hard cap per run: `--ai-limit` (default 400). A failed job is skipped, never fails the run.
+
+**How it is used:**
+- It fills gaps the regex rules leave: unknown seniority, and whether a "remote" role includes India (adjusts `remoteRestricted`).
+- New filters: **Tech stack** (a job must have all selected skills) and **Experience** (0-2 / 3-5 / 6+ years); skill badges on job rows; an "At a glance" card on the job page, labelled AI-extracted.
+
+**Pipeline:** `packages/fetchers/src/enrich/` (`extractor.ts` calls the Anthropic Messages API with a JSON-schema structured output; `index.ts` selects targets, runs them with limited concurrency, and applies results). `ai` is carried across runs in `mergeCompanyJobs`, so each job is paid for once. The Extractor is an interface, so tests use a fake and never call the API.
+
+**Running it:** set `ANTHROPIC_API_KEY` (locally in the shell, in CI as the repository secret `ANTHROPIC_API_KEY`). Without a key the step is skipped and everything else works. `--no-ai` forces it off. The run summary prints token usage and an estimated cost.
+
+**Not done / ideas:** resume-based match scoring in the browser using `ai.skills`, a daily digest of the best new matches, and a natural-language search box (needs a backend).

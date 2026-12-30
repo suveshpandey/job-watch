@@ -16,6 +16,9 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm run fetch:jobs
+        env:
+          # Optional: enables AI enrichment of India/remote jobs. Without it the fetch still works, minus the AI fields.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Commit snapshot
         run: |
           git config user.name "jobwatch-bot"

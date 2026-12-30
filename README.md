@@ -40,6 +40,17 @@ pnpm fetch:jobs  # run the fetchers locally (not "pnpm fetch", that is a built-i
 Companies with no usable public source stay in the directory as **link-only** with their careers-page link.
 A failing source never deletes its previous jobs; check `/status` in the app.
 
+## AI enrichment (optional)
+
+With `ANTHROPIC_API_KEY` set, the fetch also asks a small Claude model to extract tech stack, years of experience, seniority and a
+one-line summary for India and remote jobs (a few hundred jobs the first time, a handful per day after). That powers the
+**Tech stack** and **Experience** filters. Without the key everything else still works.
+
+```bash
+ANTHROPIC_API_KEY=sk-ant-... pnpm fetch:jobs        # local
+# CI: add a repository secret named ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions)
+```
+
 ## Common tasks
 
 - **Add a company:** add one entry under `packages/companies/src/registry/`. Find its ATS with
