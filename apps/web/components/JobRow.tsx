@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import type { Company, Job } from "@jobwatch/core";
 import { Avatar, Badge } from "./ui";
-import { ROLE_LABELS, SENIORITY_LABELS, relativeTime } from "@/lib/filters";
+import { ROLE_LABELS, SENIORITY_LABELS, relativeTime, yearsLabel } from "@/lib/filters";
 
 export function locationLabel(j: Job): string {
   const l = j.location;
@@ -33,6 +33,8 @@ export function JobRow({ job, company, isNew, date, now }: { job: Job; company?:
           {m === "hybrid" && <Badge tone="blue">Hybrid</Badge>}
           {job.roleFamily && job.roleFamily !== "other" && <Badge>{ROLE_LABELS[job.roleFamily]}</Badge>}
           {job.seniority && job.seniority !== "unknown" && <Badge>{SENIORITY_LABELS[job.seniority]}</Badge>}
+          {yearsLabel(job) && <Badge>{yearsLabel(job)}</Badge>}
+          {job.ai?.skills.slice(0, 3).map((sk) => <Badge key={sk} tone="blue">{sk}</Badge>)}
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2 self-center">

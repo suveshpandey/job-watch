@@ -15,6 +15,10 @@ export type Filters = {
   cities: string[];
   workMode: string[];
   employment: string[];
+  /** AI-extracted tech stack; a job must have ALL selected skills */
+  skills: string[];
+  /** AI-extracted experience buckets */
+  exp: string[];
   posted: Posted;
   sort: Sort;
 };
@@ -31,6 +35,7 @@ export function parseFilters(p: URLSearchParams): Filters {
     q, loc,
     companies: list(p, "company"), categories: list(p, "cat"), roles: list(p, "role"), seniority: list(p, "level"),
     countries: list(p, "country"), cities: list(p, "city"), workMode: list(p, "mode"), employment: list(p, "type"),
+    skills: list(p, "skill"), exp: list(p, "exp"),
     posted: (p.get("posted") as Posted) ?? "all",
     sort: (p.get("sort") as Sort) ?? (q ? "relevance" : "newest"),
   };
@@ -43,7 +48,7 @@ export function serializeFilters(f: Filters): string {
   if (!sameAsDefault) p.set("loc", f.loc.length ? f.loc.join(",") : "all");
   const put = (k: string, v: string[]) => v.length && p.set(k, v.join(","));
   put("company", f.companies); put("cat", f.categories); put("role", f.roles); put("level", f.seniority);
-  put("country", f.countries); put("city", f.cities); put("mode", f.workMode); put("type", f.employment);
+  put("country", f.countries); put("city", f.cities); put("mode", f.workMode); put("type", f.employment); put("skill", f.skills); put("exp", f.exp);
   if (f.posted !== "all") p.set("posted", f.posted);
   if (f.sort !== (f.q ? "relevance" : "newest")) p.set("sort", f.sort);
   return p.toString();
@@ -71,6 +76,22 @@ export function matchesLocation(j: Job, loc: Filters["loc"]): boolean {
   return india || remote;
 }
 
+export const EXP_LABELS: Record<string, string> = { "0-2": "0-2 years", "3-5": "3-5 years", "6+": "6+ years" };
+
+/** Experience bucket from the AI-extracted minimum years; undefined when the job has no AI data or states no number. */
+export function expBucket(j: Job): string | undefined {
+  const y = j.ai?.minYears;
+  if (y === null || y === undefined) return undefined;
+  return y <= 2 ? "0-2" : y <= 5 ? "3-5" : "6+";
+}
+
+/** Short "3-5 yrs" style label for badges. */
+export function yearsLabel(j: Job): string | undefined {
+  const a = j.ai?.minYears, b = j.ai?.maxYears;
+  if (a === null || a === undefined) return undefined;
+  return b && b !== a ? `${a}-${b} yrs` : `${a}+ yrs`;
+}
+
 const any = (sel: string[], v: string | undefined) => !sel.length || (v !== undefined && sel.includes(v));
 
 export function applyFilters(jobs: Job[], f: Filters, o: { baseline: number; now: number; categoryOf: (companyId: string) => string | undefined }): Job[] {
@@ -84,6 +105,8 @@ export function applyFilters(jobs: Job[], f: Filters, o: { baseline: number; now
     if (!any(f.seniority, j.seniority)) return false;
     if (!any(f.workMode, j.location.remote)) return false;
     if (!any(f.employment, j.employmentType)) return false;
+    if (f.skills.length && !f.skills.every((s) => j.ai?.skills.includes(s))) return false;
+    if (f.exp.length && !f.exp.includes(expBucket(j) ?? "")) return false;
     if (f.countries.length && !j.location.countries.some((c) => f.countries.includes(c))) return false;
     if (f.cities.length && !j.location.cities.some((c) => f.cities.includes(c))) return false;
     if (maxAge !== Infinity) {

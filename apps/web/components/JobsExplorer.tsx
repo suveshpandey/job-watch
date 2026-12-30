@@ -5,7 +5,7 @@ import MiniSearch from "minisearch";
 import type { Company, Job } from "@jobwatch/core";
 import { useData } from "@/lib/data-context";
 import {
-  CATEGORY_LABELS, COUNTRY_LABELS, EMPLOYMENT_LABELS, MODE_LABELS, POSTED_LABELS, ROLE_LABELS, SENIORITY_LABELS,
+  CATEGORY_LABELS, COUNTRY_LABELS, EMPLOYMENT_LABELS, EXP_LABELS, MODE_LABELS, POSTED_LABELS, ROLE_LABELS, SENIORITY_LABELS,
   applyFilters, isNewJob, jobDate, parseFilters, serializeFilters, sortJobs, type Filters, type Posted, type Sort,
 } from "@/lib/filters";
 import { Chip, EmptyState, Loading, MultiSelect, type Option } from "./ui";
@@ -83,8 +83,10 @@ export function JobsExplorer({ fixedCompany }: { fixedCompany?: string }) {
   const toggleLoc = (c: "in" | "remote") => update({ loc: f.loc.includes(c) ? f.loc.filter((x) => x !== c) : [...f.loc, c] });
   const companyOpts: Option[] = facet(pool, (j) => [j.companyId]).map((o) => ({ ...o, label: ready.companyById.get(o.value)?.name ?? o.value })).sort((a, b) => a.label.localeCompare(b.label));
   const cityOpts = facet(pool, (j) => j.location.cities).slice(0, 80);
+  const skillOpts = facet(pool, (j) => j.ai?.skills ?? []).slice(0, 80);
+  const expOpts = facet(pool, (j) => { const b = j.ai?.minYears; return b === null || b === undefined ? [] : [b <= 2 ? "0-2" : b <= 5 ? "3-5" : "6+"]; }, EXP_LABELS, Object.keys(EXP_LABELS));
   const countryOpts = facet(pool, (j) => j.location.countries, COUNTRY_LABELS);
-  const activeCount = f.companies.length + f.categories.length + f.roles.length + f.seniority.length + f.countries.length + f.cities.length + f.workMode.length + f.employment.length + (f.posted !== "all" ? 1 : 0);
+  const activeCount = f.companies.length + f.categories.length + f.roles.length + f.seniority.length + f.countries.length + f.cities.length + f.workMode.length + f.employment.length + f.skills.length + f.exp.length + (f.posted !== "all" ? 1 : 0);
 
   const filters = (
     <div className="space-y-3">
@@ -93,6 +95,8 @@ export function JobsExplorer({ fixedCompany }: { fixedCompany?: string }) {
       <MultiSelect label="Role" options={facet(pool, (j) => [j.roleFamily ?? "other"], ROLE_LABELS)} selected={f.roles} onChange={(v) => update({ roles: v })} />
       <MultiSelect label="Seniority" options={facet(pool, (j) => [j.seniority ?? "unknown"], SENIORITY_LABELS, Object.keys(SENIORITY_LABELS))} selected={f.seniority} onChange={(v) => update({ seniority: v })} />
       <MultiSelect label="Work mode" options={facet(pool, (j) => [j.location.remote], MODE_LABELS)} selected={f.workMode} onChange={(v) => update({ workMode: v })} />
+      {skillOpts.length > 0 && <MultiSelect label="Tech stack (AI)" options={skillOpts} selected={f.skills} onChange={(v) => update({ skills: v })} />}
+      {expOpts.length > 0 && <MultiSelect label="Experience (AI)" options={expOpts} selected={f.exp} onChange={(v) => update({ exp: v })} />}
       <MultiSelect label="Country" options={countryOpts} selected={f.countries} onChange={(v) => update({ countries: v })} />
       <MultiSelect label="City" options={cityOpts} selected={f.cities} onChange={(v) => update({ cities: v })} />
       <MultiSelect label="Employment" options={facet(pool, (j) => [j.employmentType ?? "unknown"], EMPLOYMENT_LABELS)} selected={f.employment} onChange={(v) => update({ employment: v })} />
@@ -102,7 +106,7 @@ export function JobsExplorer({ fixedCompany }: { fixedCompany?: string }) {
           {Object.entries(POSTED_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       </label>
-      {activeCount > 0 && <button type="button" className="btn-ghost -ml-3 !py-1" onClick={() => update({ companies: [], categories: [], roles: [], seniority: [], countries: [], cities: [], workMode: [], employment: [], posted: "all" })}>Clear filters ({activeCount})</button>}
+      {activeCount > 0 && <button type="button" className="btn-ghost -ml-3 !py-1" onClick={() => update({ companies: [], categories: [], roles: [], seniority: [], countries: [], cities: [], workMode: [], employment: [], skills: [], exp: [], posted: "all" })}>Clear filters ({activeCount})</button>}
     </div>
   );
 
@@ -140,7 +144,7 @@ export function JobsExplorer({ fixedCompany }: { fixedCompany?: string }) {
           <div className="mt-4">
             <EmptyState title="No jobs match these filters">
               {openJobs.length === 0 ? <>No data yet. Run <code>pnpm fetch:jobs</code> to fetch jobs.</> :
-                <button className="btn-outline mt-1" onClick={() => update({ q: "", loc: [], companies: [], categories: [], roles: [], seniority: [], countries: [], cities: [], workMode: [], employment: [], posted: "all" })}>Clear all filters</button>}
+                <button className="btn-outline mt-1" onClick={() => update({ q: "", loc: [], companies: [], categories: [], roles: [], seniority: [], countries: [], cities: [], workMode: [], employment: [], skills: [], exp: [], posted: "all" })}>Clear all filters</button>}
             </EmptyState>
           </div>
         ) : (

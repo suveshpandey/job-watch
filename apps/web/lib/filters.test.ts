@@ -103,3 +103,32 @@ describe("recent jobs", () => {
     expect(groupByDay(items, NOW).map((g) => [g.label, g.items.length])).toEqual([["Today", 2], ["Yesterday", 1]]);
   });
 });
+
+import { expBucket, yearsLabel } from "./filters";
+
+describe("AI filters", () => {
+  const ai = (skills: string[], minYears: number | null, maxYears: number | null = null) =>
+    ({ skills, minYears, maxYears, seniority: null, remoteIncludesIndia: null, summary: "" });
+  const f = (qs: string) => parseFilters(new URLSearchParams(qs));
+  const a = mk("a", { ai: ai(["Python", "React"], 3, 5) });
+  const b = mk("b", { ai: ai(["Python"], 1) });
+  const c = mk("c"); // no ai data
+
+  it("tech stack requires ALL selected skills", () => {
+    expect(applyFilters([a, b, c], f("loc=all&skill=Python"), ctx).map((j) => j.id)).toEqual(["a", "b"]);
+    expect(applyFilters([a, b, c], f("loc=all&skill=Python,React"), ctx).map((j) => j.id)).toEqual(["a"]);
+  });
+  it("experience buckets use the AI minimum years; unknown jobs are excluded while active", () => {
+    expect(expBucket(a)).toBe("3-5");
+    expect(expBucket(b)).toBe("0-2");
+    expect(expBucket(mk("d", { ai: ai([], 8) }))).toBe("6+");
+    expect(expBucket(c)).toBeUndefined();
+    expect(applyFilters([a, b, c], f("loc=all&exp=0-2"), ctx).map((j) => j.id)).toEqual(["b"]);
+  });
+  it("labels years and round-trips the URL", () => {
+    expect(yearsLabel(a)).toBe("3-5 yrs");
+    expect(yearsLabel(mk("e", { ai: ai([], 4) }))).toBe("4+ yrs");
+    const s = f("skill=Go,Python&exp=3-5");
+    expect(parseFilters(new URLSearchParams(serializeFilters(s)))).toEqual(s);
+  });
+});

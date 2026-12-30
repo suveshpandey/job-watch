@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowUpRight, Building2, Clock, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Building2, Clock, MapPin, Sparkles } from "lucide-react";
 import { useData } from "@/lib/data-context";
 import { dataSource } from "@/lib/datasource";
-import { ROLE_LABELS, SENIORITY_LABELS, jobDate, relativeTime } from "@/lib/filters";
+import { ROLE_LABELS, SENIORITY_LABELS, jobDate, relativeTime, yearsLabel } from "@/lib/filters";
 import { Avatar, Badge, EmptyState, Loading } from "./ui";
 
 export function JobDetail() {
@@ -57,6 +57,18 @@ export function JobDetail() {
         <a href={job.url} target="_blank" rel="noopener noreferrer" className="btn-primary !px-5 !py-2.5">Apply on {company?.name ?? "company site"} <ArrowUpRight size={16} aria-hidden /></a>
         {company && <a href={company.careerUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 !py-2.5">Careers page <ArrowUpRight size={16} aria-hidden /></a>}
       </div>
+
+      {job.ai && (
+        <section className="card mt-8 p-5" aria-label="AI summary">
+          <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-muted"><Sparkles size={14} aria-hidden /> At a glance <span className="normal-case tracking-normal">(AI-extracted, may contain mistakes)</span></p>
+          {job.ai.summary && <p className="mt-2 text-fg/90">{job.ai.summary}</p>}
+          <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+            {yearsLabel(job) && <div><dt className="text-muted">Experience</dt><dd className="font-medium">{yearsLabel(job)}</dd></div>}
+            {job.ai.remoteIncludesIndia !== null && job.location.remote !== "onsite" && <div><dt className="text-muted">Remote from India</dt><dd className="font-medium">{job.ai.remoteIncludesIndia ? "Yes" : "No"}</dd></div>}
+          </dl>
+          {job.ai.skills.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{job.ai.skills.map((sk) => <Badge key={sk} tone="blue">{sk}</Badge>)}</div>}
+        </section>
+      )}
 
       <section className="card mt-8 p-6 sm:p-8">
         {html === undefined && <Loading />}
