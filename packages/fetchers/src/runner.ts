@@ -7,6 +7,7 @@ import { mergeCompanyJobs } from "./merge";
 import { normalizeJob, type FilterMode } from "./normalize";
 import type { PrevSnapshot } from "./sinks/json";
 import type { FetchContext } from "./types";
+import { enrichJobs, type EnrichStats, type Extractor } from "./enrich";
 
 const ctx: FetchContext = { userAgent: "jobwatch (personal, once-daily)", timeoutMs: 90_000, fetch };
 
@@ -16,6 +17,8 @@ export type RunOptions = {
   mode?: FilterMode;
   concurrency?: number;
   onProgress?: (h: CompanyHealth) => void;
+  /** Optional AI enrichment of priority (India / remote) jobs. */
+  enrich?: { extractor: Extractor; limit?: number; concurrency?: number; log?: (m: string) => void };
 };
 
 export type RunResult = {
@@ -23,6 +26,7 @@ export type RunResult = {
   descriptions: JobDescription[];
   health: HealthReport;
   failureRate: number;
+  enrichStats?: EnrichStats;
 };
 
 export async function run(opts: RunOptions): Promise<RunResult> {
@@ -87,6 +91,18 @@ export async function run(opts: RunOptions): Promise<RunResult> {
   const keepIds = new Set([...descById.keys(), ...prevDescJobs.map((j) => j.id)]);
   const descriptions = [...descById.values()].filter((d) => keepIds.has(d.id));
 
+  let enrichedJobs = jobs;
+  let enrichStats: EnrichStats | undefined;
+  if (opts.enrich) {
+    const r = await enrichJobs(jobs, {
+      ...opts.enrich,
+      descriptions: new Map([...descById].map(([id, d]) => [id, d.html])),
+      companies: new Map(list.map((c) => [c.id, c])),
+    });
+    enrichedJobs = r.jobs;
+    enrichStats = r.stats;
+  }
+
   const counts = { ok: 0, empty: 0, error: 0, blocked: 0, linkOnly: 0 };
   for (const h of health) {
     if (h.lastStatus === "ok") counts.ok++;
@@ -99,7 +115,7 @@ export async function run(opts: RunOptions): Promise<RunResult> {
   const failureRate = attempted ? (counts.error + counts.blocked + counts.empty) / attempted : 0;
 
   return {
-    jobs, descriptions, failureRate,
+    jobs: enrichedJobs, descriptions, failureRate, enrichStats,
     health: { generatedAt: now, runDurationMs: Date.now() - startedAt, companies: health, summary: counts },
   };
 }

@@ -12,6 +12,7 @@
     "detect-ats": "tsx src/detect-ats.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@jobwatch/companies": "workspace:*",
     "@jobwatch/core": "workspace:*",
     "p-limit": "^6.1.0",

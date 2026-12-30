@@ -17,7 +17,7 @@ export function mergeCompanyJobs(prevJobs: Job[], fresh: Job[], now: string): Jo
   for (const j of fresh) {
     freshIds.add(j.id);
     const prev = prevById.get(j.id);
-    merged.push({ ...j, firstSeenAt: prev?.firstSeenAt ?? now, lastSeenAt: now, status: "open", missedRuns: 0 });
+    merged.push({ ...j, ai: j.ai ?? prev?.ai, firstSeenAt: prev?.firstSeenAt ?? now, lastSeenAt: now, status: "open", missedRuns: 0 });
   }
   for (const prev of prevJobs) {
     if (freshIds.has(prev.id)) continue;
